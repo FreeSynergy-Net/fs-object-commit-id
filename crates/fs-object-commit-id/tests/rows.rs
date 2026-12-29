@@ -8,7 +8,8 @@ const SHA1: &str = "0123456789abcdef0123456789abcdef01234567";
 const SHA256: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 fn id() -> ObjectId {
-    ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7]).expect("a version 7 id")
+    ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+        .expect("a version 7 id")
 }
 
 #[test]
@@ -50,7 +51,9 @@ fn the_same_digits_in_two_formats_are_two_values() {
     assert_eq!(sha1, sha1_again);
     assert_ne!(
         CommitId::parse(SHA1).unwrap().format(),
-        CommitId::parse(&format!("sha256:{SHA256}")).unwrap().format()
+        CommitId::parse(&format!("sha256:{SHA256}"))
+            .unwrap()
+            .format()
     );
 }
 
@@ -102,7 +105,7 @@ fn text_that_is_not_hex_or_has_spaces_is_refused() {
         Err(CommitIdProblem::NotHex)
     );
     assert_eq!(
-        CommitId::parse(&format!("{}\n", SHA1)),
+        CommitId::parse(&format!("{SHA1}\n")),
         Err(CommitIdProblem::NotHex)
     );
 }
