@@ -44,8 +44,9 @@ pub struct CommitId {
     hex: String,
 }
 
-/// The longest raw text that is looked at: `sha256:` and 64 digits are 71 characters.
-const RAW_LIMIT: usize = 71;
+/// The longest raw text that is looked at: `sha256:` and 64 digits are 71 characters; a little more is still told apart as a wrong
+/// length, a longer text is `TooLong` without being scanned.
+const RAW_LIMIT: usize = 128;
 
 impl CommitId {
     /// Check typed text. Only the contract (`Object::make`) reaches this for a made object; the function is public so a caller can
